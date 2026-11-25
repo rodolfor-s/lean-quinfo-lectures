@@ -241,15 +241,21 @@ variable {d : Type*} [Fintype d] [DecidableEq d]
 variable {ψ φ f : Ket d}
 
 /-- Using `no_cloning` to conclude: if two states are different (`hlt1`) and
-non-orthogonal (`hgt0`), no unitary clones both. -/
+  non-orthogonal (`hgt0`), no unitary clones both. We show `False` by `X ≠ 0`
+  and `X = 0`, where we use assumption `hgt0` that `X > 0`, and `no_cloning`
+  plus `X < 1`. -/
 example {U : 𝐔[d × d]}
   (hlt1 : ⟪MState.pure ψ, pure φ⟫_Prob < (1 : ℝ))
-  (hgt0 : (0 : ℝ) < ⟪MState.pure ψ, pure φ⟫_Prob) :
+  (hgt0 : (0 : ℝ) < ⟪pure ψ, pure φ⟫_Prob) :
+    -- ¬ P := P → False
     ¬ (
-      U ◃ pure (ψ ⊗ᵠ f) = MState.pure (ψ ⊗ᵠ ψ)
+      U ◃ pure (ψ ⊗ᵠ f) = pure (ψ ⊗ᵠ ψ)
       ∧
-      U ◃ pure (φ ⊗ᵠ f) = MState.pure (φ ⊗ᵠ φ)
+      U ◃ pure (φ ⊗ᵠ f) = pure (φ ⊗ᵠ φ)
     ) :=
-      fun ⟨hψ, hφ⟩ ↦ (ne_of_gt hgt0) (no_cloning hψ hφ hlt1)
+      fun ⟨hψ, hφ⟩ ↦ ne_of_gt hgt0 (no_cloning hψ hφ hlt1)
+
+variable {hgt0 : (0 : ℝ) < ⟪pure ψ, pure φ⟫_Prob}
+#check (ne_of_gt hgt0)
 
 end Function_types
