@@ -8,7 +8,7 @@ Slides for Lecture 4, to take place on 2026-09-24
 -/
 
 import Mathlib.Tactic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Set.Basic
 import VersoSlides
 import Verso.Doc.Concrete

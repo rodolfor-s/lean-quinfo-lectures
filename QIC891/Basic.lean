@@ -6,7 +6,7 @@ Authors: Rodolfo Reis Soldati
 import Mathlib.Tactic.FindSyntax
 import Mathlib.Topology.Basic
 import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Set.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import QuantumInfo.Operators.Unitary
@@ -110,7 +110,7 @@ variable {x : ℝ}
 
 #check Membership ℝ (Set ℝ)
 
-#check Set.univ ℝ
+#check (Set.univ : Set ℝ)
 
 #check x ∈ (Set.univ : Set ℝ)
 -- lives in Mathlib.Data.Set.Defs.lean
@@ -123,8 +123,11 @@ theorem set_eq {α : Type u}
       (A B : Set α)
       (h : ∀ a, a ∈ A ↔ a ∈ B)
       : A = B := by
+            cases A with | ofPred p =>
+            cases B with | ofPred q =>
+            congr 1
             funext a
-            change (a ∈ A) = (a ∈ B)
+            change (a ∈ Set.ofPred p) = (a ∈ Set.ofPred q)
             specialize h a
             apply propext
             apply h

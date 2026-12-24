@@ -12,7 +12,7 @@ Aim:  Git, Lean installation, Lean viewport in VSCode
 -/
 
 import Mathlib.Tactic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Set.Basic
 import VersoSlides
 import Verso.Doc.Concrete
@@ -145,7 +145,7 @@ and use github without using git
 # Git in the terminal
 
 :::stretch
-```code bash
+```VersoSlides.code bash
 $ git show $(git ls-tree MERGE_HEAD -- QIC891.lean Qic891.lean | awk '{print $3}') > QIC891.lean
 $ git status
   On branch verso-slides

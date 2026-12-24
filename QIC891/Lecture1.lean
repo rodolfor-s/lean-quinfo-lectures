@@ -93,7 +93,7 @@ variable {x : ℝ}
 
 # Maths as *code*
 
-```code lean
+```VersoSlides.code lean
 import Mathlib.Tactic
 -- import Mathlib.Topology.Basic
 

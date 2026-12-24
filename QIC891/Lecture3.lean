@@ -8,7 +8,7 @@ Slides for Lecture 3, to take place on 2026-09-22
 -/
 
 import Mathlib.Tactic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Set.Basic
 import VersoSlides
 import Verso.Doc.Concrete
@@ -60,15 +60,19 @@ by looking at an example that WON'T type-check
 - Use of `funext`, `propext`, and the proof of set equality
 - Introduce quantifiers,
   - and `intro` and `use`
-- ```code lean
+- ```VersoSlides.code lean
   theorem set_eq {α : Type u}
-      (A B : Set α)
-      (h : ∀ a, a ∈ A ↔ a ∈ B) : A = B := by
-            funext a
-            change (a ∈ A) = (a ∈ B)
-            specialize h a
-            apply propext
-            apply h
+        (A B : Set α)
+        (h : ∀ a, a ∈ A ↔ a ∈ B)
+        : A = B := by
+              cases A with | ofPred p =>
+              cases B with | ofPred q =>
+              congr 1
+              funext a
+              change (a ∈ Set.ofPred p) = (a ∈ Set.ofPred q)
+              specialize h a
+              apply propext
+              apply h
   ```
 :::
 
@@ -119,7 +123,7 @@ universe u
 
 #check Membership ℝ (Set ℝ)
 
-#check Set.univ ℝ
+#check (Set.univ : Set ℝ)
 
 variable {x : ℝ}
 #check x ∈ (Set.univ : Set ℝ)
